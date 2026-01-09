@@ -1,0 +1,445 @@
+/* About.css - Professional and Responsive Design */
+.about-section {
+  padding: 80px 0;
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+/* Common Elements */
+.section-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, #333, #555);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+/* Centered title for Values section */
+.values-title {
+  text-align: center;
+  margin-bottom: 60px; /* Increased space below heading */
+}
+
+/* Remove horizontal line for Values section */
+.values-title::after {
+  display: none;
+}
+
+/* Hero Section */
+.about-hero {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 20px;
+  margin-bottom: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.about-hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.about-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.about-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+.about-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.about-btn {
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  display: inline-block;
+}
+.about-btn.primary {
+  background: linear-gradient(135deg, #333, #555);
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+.about-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+.about-btn.secondary {
+  background: white;
+  color: #333;
+  border: 2px solid #333;
+}
+.about-btn.secondary:hover {
+  background: #333;
+  color: white;
+  transform: translateY(-2px);
+}
+/* Floating Elements */
+.about-hero-visual {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.floating-element {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #333;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  animation: float 6s ease-in-out infinite;
+}
+.element-1 {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+.element-2 {
+  top: 60%;
+  right: 15%;
+  animation-delay: 2s;
+}
+.element-3 {
+  bottom: 20%;
+  left: 20%;
+  animation-delay: 4s;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+/* Mission Section */
+.about-mission {
+  margin-bottom: 80px;
+}
+.mission-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.mission-text {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+/* Stats Section */
+.about-stats {
+  padding: 60px 40px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 20px;
+  margin-bottom: 80px;
+  text-align: center;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+.stat-icon {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 500;
+}
+/* Values Section - Stacked Card Carousel */
+.about-values {
+  margin-bottom: 80px;
+}
+.values-carousel {
+  position: relative;
+  height: 400px;
+  margin-top: 40px;
+  perspective: 1000px;
+}
+.value-card {
+  position: absolute;
+  width: 100%;
+  max-width: 550px; /* Increased card width */
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%) translateY(var(--offset)) scale(var(--scale));
+  background: white;
+  border-radius: 15px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  opacity: var(--opacity);
+  z-index: var(--order);
+  border-top: 5px solid var(--color);
+  cursor: pointer;
+  margin-top: 70px;
+}
+.value-card.active {
+  cursor: default;
+}
+.value-card:hover:not(.active) {
+  transform: translateX(-50%) translateY(-50%) translateY(calc(var(--offset) - 10px)) scale(calc(var(--scale) + 0.05));
+}
+.value-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+.value-card.active .value-icon {
+  transform: scale(1.1);
+}
+.value-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+.value-description {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+.carousel-controls {
+  position: absolute;
+  bottom: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px; /* Increased gap between buttons */
+  z-index: 10;
+}
+.carousel-control {
+  width: 50px; /* Increased button size */
+  height: 50px; /* Increased button size */
+  border-radius: 50%;
+  /* background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); Gradient background */
+  background-color: #27548A ;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem; /* Increased icon size */
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  color: white;
+  /* margin-top: 150px; */
+}
+.carousel-control:hover {
+  background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%); /* Reverse gradient on hover */
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+/* Responsive Design */
+@media (max-width: 992px) {
+  .about-section {
+    padding: 60px 0;
+  }
+  
+  .about-hero {
+    padding: 80px 0;
+  }
+  
+  .about-title {
+    font-size: 2.5rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .values-title {
+    margin-bottom: 40px; /* Adjusted for medium screens */
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  
+  .values-carousel {
+    height: 350px;
+  }
+  
+  .value-card {
+    max-width: 500px; /* Adjusted for medium screens */
+    padding: 30px 20px;
+  }
+  
+  .carousel-control {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 768px) {
+  .about-container {
+    padding: 0 15px;
+  }
+  
+  .about-hero {
+    padding: 60px 0;
+    border-radius: 15px;
+    margin-bottom: 60px;
+  }
+  
+  .about-title {
+    font-size: 2rem;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .values-title {
+    margin-bottom: 30px; /* Adjusted for small screens */
+  }
+  
+  .about-stats {
+    padding: 40px 20px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .stat-card {
+    padding: 25px 20px;
+  }
+  
+  .values-carousel {
+    height: 320px;
+  }
+  
+  .value-card {
+    max-width: 90%;
+    padding: 25px 20px;
+  }
+  
+  .about-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .about-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .carousel-control {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 480px) {
+  .about-title {
+    font-size: 1.8rem;
+  }
+  
+  .section-title {
+    font-size: 1.6rem;
+  }
+  
+  .section-badge {
+    font-size: 0.8rem;
+  }
+  
+  .values-title {
+    margin-bottom: 25px; /* Adjusted for very small screens */
+  }
+  
+  .mission-text {
+    font-size: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 1.8rem;
+  }
+  
+  .stat-icon {
+    font-size: 2rem;
+  }
+  
+  .value-icon {
+    font-size: 2.5rem;
+  }
+  
+  .value-title {
+    font-size: 1.3rem;
+  }
+  
+  .values-carousel {
+    height: 300px;
+  }
+  
+  .carousel-controls {
+    bottom: 10px;
+    gap: 15px;
+  }
+  
+  .carousel-control {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+}

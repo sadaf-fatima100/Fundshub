@@ -1,0 +1,223 @@
+html {
+  scroll-behavior: smooth;
+}
+/* HowItWorks.css - Clean and Professional Design */
+.how-it-works-section {
+  padding: 80px 20px;
+  background-color: #f8f9fa;
+  /* background-color: rgb(218, 241, 202); */
+  position: relative;
+}
+.how-it-works-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Section Badge */
+.section-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  /* background: linear-gradient(135deg, #333, #555); */
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+  /* position: relative; */
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center !important; 
+}
+.section-title::after {
+  content: none !important;
+  display: none !important;
+  
+}
+.section-title::before {
+  content: none !important;
+  display: none !important;
+}
+.section-subtitle {
+  font-size: 1.3rem;
+  color: #555;
+  max-width: 700px;
+  margin: 20px auto 0;
+  font-weight: 500;
+}
+.steps-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px; /* Decreased gap between cards */
+  /* margin-bottom: 50px; */
+}
+.step-card {
+  position: relative;
+  width: 320px;
+  height: 380px; /* Increased card height slightly */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  background: #ffffff; /* White background instead of gradient */
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid #f0f0f0;
+}
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  border-color: #e0e0e0;
+}
+/* Styled step number */
+.how-it-works-section .how-step-number {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  
+  background-color: #27548A !important;   /* 👈 yeh line add karo */
+  color: #fff !important;                 /* 👈 text white rakho taake visible ho */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+.step-card:hover .step-number {
+  transform: translateX(-50%) scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.step-icon {
+  font-size: 3.5rem;
+  margin: 20px 0;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.1));
+}
+.step-card:hover .step-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.15));
+}
+.step-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+  position: relative;
+  padding-bottom: 10px;
+}
+.step-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  /* background: linear-gradient(90deg, #6a11cb, #2575fc); */
+  border-radius: 2px;
+}
+.step-description {
+  font-size: 0.9rem; /* Decreased font size */
+  color: #666;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+/* Responsive Design */
+@media (max-width: 992px) {
+  .how-it-works-section {
+    padding: 60px 15px;
+  }
+  
+  .steps-container {
+    gap: 15px; /* Decreased gap for medium screens */
+  }
+  
+  .step-card {
+    width: 300px;
+    height: 360px;
+    padding: 25px 15px;
+  }
+}
+@media (max-width: 768px) {
+  .how-it-works-section {
+    padding: 50px 15px;
+  }
+  
+  .section-title {
+    font-size: 2.2rem;
+  }
+  
+  .section-title::after {
+    width: 60px;
+  }
+  
+  .section-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .steps-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .step-card {
+    width: 100%;
+    max-width: 350px;
+    height: 340px;
+  }
+}
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.9rem;
+  }
+  
+  .section-title::after {
+    width: 50px;
+  }
+  
+  .section-subtitle {
+    font-size: 1rem;
+  }
+  
+  .step-card {
+    height: 320px;
+    padding: 20px 15px;
+  }
+  
+  .step-icon {
+    font-size: 3rem;
+    margin: 15px 0;
+  }
+  
+  .step-title {
+    font-size: 1.3rem;
+  }
+  
+  .step-description {
+    font-size: 0.85rem;
+  }
+}

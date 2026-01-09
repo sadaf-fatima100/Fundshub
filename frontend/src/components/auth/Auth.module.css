@@ -1,0 +1,267 @@
+/* Auth.module.css */
+
+/* Color Variables */
+:root {
+    --primary: #6C63FF;
+    --secondary: #4A40C1;
+    --accent: #FF6584;
+    --text: #2D3748;
+    --light: #F7FAFC;
+    --white: #FFFFFF;
+    --success: #48BB78;
+    --danger: #F56565;
+    --warning: #ED8936;
+    --admin: #805AD5;
+  }
+  
+  /* Auth Container */
+  .authContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    padding: 20px;
+  }
+  
+  /* Auth Card */
+  .authCard {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 650px;
+  }
+  
+  /* Auth Header */
+  .authHeader {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .authTitle {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  
+  .authSubtitle {
+    color: var(--text);
+    font-size: 16px;
+    margin: 0;
+  }
+  
+  /* Input Group */
+  .inputGroup {
+    margin-bottom: 20px;
+  }
+  
+  .inputGroup label {
+    display: block;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  .inputGroup input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+  }
+  
+  .inputGroup input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  
+  /* Role Selector */
+  .roleSelector {
+    margin: 25px 0;
+  }
+  
+  .roleSelector label {
+    display: block;
+    color: var(--text);
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  /* Role Options */
+  .roleOptions {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .roleOption {
+    flex: 1;
+    padding: 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+  
+  .roleOption:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  
+  .roleOption.selected {
+    border-color: var(--primary);
+    background-color: rgba(108, 99, 255, 0.05);
+  }
+  
+  .roleIcon {
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  
+  .roleContent h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  
+  .roleContent p {
+    margin: 0;
+    font-size: 12px;
+    color: #718096;
+  }
+  
+  /* Buttons */
+  .primaryButton {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .primaryButton:hover {
+    background: var(--secondary);
+  }
+  
+  .primaryButton:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+  }
+  
+  /* Messages */
+  .errorMessage {
+    background: #fed7d7;
+    color: #c53030;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  .successMessage {
+    background: #c6f6d5;
+    color: #2f855a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  /* Auth Footer */
+  .authFooter {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  
+  .authLink {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  
+  .authLink:hover {
+    text-decoration: underline;
+  }
+  
+  /* Admin Login */
+  .adminLogin {
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+  }
+  
+  .adminLink {
+    color: var(--admin);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  .adminLink:hover {
+    text-decoration: underline;
+  }
+  
+  /* Forgot Password */
+  .forgotPassword {
+    display: block;
+    text-align: right;
+    margin-top: 8px;
+    color: var(--primary);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  
+  .forgotPassword:hover {
+    text-decoration: underline;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .authCard {
+      padding: 30px 20px;
+    }
+    
+    .roleOptions {
+      flex-direction: column;
+    }
+  }
+
+  .inputHint {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #6c757d;
+    font-style: italic;
+  }
+  
+  .errorMessage {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .errorMessage i {
+    margin-right: 8px;
+  }

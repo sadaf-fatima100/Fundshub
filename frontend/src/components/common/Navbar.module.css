@@ -1,0 +1,391 @@
+/* Color Variables */
+
+
+
+/* Color Variables */
+:root {
+  --light-bg: #F3F3E0;
+  --nav-blue: #27548A;
+  --text-dark: #183B4E;
+  --accent-gold: #DDA853;
+  --mobile-bg: #E3E6F3;
+}
+
+/* Base Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: center; /* Center the navbar container */
+  align-items: center;
+  height: 90px;
+  /* background-color: var(--light-bg); */
+  background-color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: 0 8px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Navbar Container - Centers content and provides max-width */
+.navbarContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px; /* Max width for large screens */
+  /* min-width: 970px; */
+  padding: 0 20px; /* Side padding */
+  margin: 0 auto; 
+  /* Center horizontally */
+  
+}
+
+/* Logo Styles */
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  max-width: 280px;
+  flex: 0 0 auto;
+  transform-origin: 50%;
+}
+
+.logoImg {
+  height: 80px;
+  width: 150px;
+  object-fit: cover;
+  
+}
+
+/* Desktop Navigation Links */
+.navLinks {
+  display: flex;
+  gap: 25px;
+}
+
+.navLinks a {
+  position: relative;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 3px 0;
+  transition: all 0.3s ease;
+}
+
+.navLinks a:hover {
+  /* color: var(--accent-gold); */
+  color: #319fb8;
+}
+
+.navLinks a::after {
+  content: "";
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  /* background-color: var(--accent-gold); */
+  background-color: #319fb8;
+  transition: width 0.3s ease;
+}
+
+.navLinks a:hover::after {
+  width: 70%;
+}
+
+/* Active Link Styles */
+.navLinks a.active,
+.mobileNavLinks a.active {
+  color: var(--accent-gold);
+  
+  font-weight: 600;
+}
+
+.navLinks a.active::after,
+.mobileNavLinks a.active::after {
+  width: 100%;
+}
+
+/* Desktop Auth Buttons */
+.navButtons {
+  display: flex;
+  gap: 15px;
+}
+
+.btnPrimary {
+  background-color: var(--nav-blue);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btnPrimary:hover {
+  background-color: var(--text-dark);
+  color: white;
+}
+
+.btnSecondary {
+  background-color: #eee;
+  color: var(--text-dark);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btnSecondary:hover {
+  background-color: rgb(226, 226, 247);
+  color: var(--text-dark);
+}
+
+/* Active Button Styles */
+.btnPrimary.active,
+.btnSecondary.active {
+  background-color: var(--accent-gold);
+  color: var(--text-dark);
+}
+
+/* Mobile Menu Icon */
+.mobileIcon {
+  display: none;
+  cursor: pointer;
+  padding-left: 20px;
+}
+
+.mobileIcon svg {
+  font-size: 24px;
+  color: var(--text-dark);
+  transition: color 0.3s;
+}
+
+.mobileIcon:hover svg {
+  color: var(--accent-gold);
+}
+
+/* Mobile Menu Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile Navigation (Slides from right) */
+.mobileNav {
+  position: fixed;
+  top: 0;
+  right: -400px; /* Start off-screen to the right */
+  width: 300px;
+  height: 100vh;
+  background-color: var(--mobile-bg);
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  padding: 80px 0 0 30px;
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.mobileNav.active {
+  right: 0; /* Slide in from right */
+}
+
+/* Close Button */
+.closeIcon {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  cursor: pointer;
+}
+
+.closeIcon svg {
+  font-size: 24px;
+  color: #222;
+  transition: color 0.3s;
+}
+
+.closeIcon:hover svg {
+  color: var(--accent-gold);
+}
+
+/* Mobile Nav Links */
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.mobileNavLinks a {
+  position: relative;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 3px 0;
+  transition: all 0.3s;
+  width: max-content;
+}
+
+.mobileNavLinks a:hover {
+  color: var(--accent-gold);
+}
+
+.mobileNavLinks a::after {
+  content: "";
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-gold);
+  transition: width 0.3s;
+}
+
+.mobileNavLinks a:hover::after {
+  width: 70%;
+}
+
+/* Mobile Auth Buttons */
+.mobileAuthButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 200px;
+  padding-bottom: 60px;
+  width: 80%;
+}
+
+.mobileAuthButtons .btnPrimary,
+.mobileAuthButtons .btnSecondary {
+  width: 100%;
+  text-align: center;
+}
+
+/* Icon Styles */
+.icon {
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+/* Admin Link Styles */
+.adminLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6a11cb !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.adminLink:hover {
+  color: #4a6bdf !important;
+  transform: translateY(-2px);
+}
+
+.adminIcon {
+  font-size: 16px;
+}
+
+/* Admin Button Styles */
+.adminBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #6a11cb 0%, #4a6bdf 100%) !important;
+  color: white !important;
+  border: none;
+}
+
+.adminBtn:hover {
+  background: linear-gradient(135deg, #4a6bdf 0%, #6a11cb 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+}
+
+/* Button Icon */
+.btnIcon {
+  font-size: 14px;
+}
+
+/* Logout Button */
+.logoutBtn {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%) !important;
+}
+
+.logoutBtn:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%) !important;
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* Mobile Admin Link Styles */
+.mobileNavLinks .adminLink {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 18px;
+}
+
+.mobileNavLinks .adminIcon {
+  font-size: 18px;
+}
+
+/* Mobile Admin Button Styles */
+.mobileAuthButtons .adminBtn {
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .navbar {
+      padding: 0; /* Remove padding from navbar, container handles it */
+      
+  }
+  
+  .navbarContainer {
+      padding: 0 20px; /* Adjust container padding */
+  }
+  
+  .navLinks,
+  .navButtons {
+      display: none;
+  }
+  
+  .mobileIcon {
+      display: flex;
+      align-items: center;
+      margin-right: 50px;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbarContainer {
+      padding: 0 15px; /* Less padding on small screens */
+  }
+  
+  .mobileNav {
+      width: 250px; /* Narrower mobile menu */
+      padding: 80px 0 0 20px;
+  }
+}

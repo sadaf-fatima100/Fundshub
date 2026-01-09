@@ -1,0 +1,1697 @@
+/* AdminDashboard.css */
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #8b5cf6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --dark: #1f2937;
+  --light: #f3f4f6;
+  --white: #ffffff;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --sidebar-width: 260px;
+}
+
+.admin-dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--light);
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--white);
+  padding: 15px 0;
+  box-shadow: var(--shadow-lg);
+  position: fixed;
+  height: 100vh;
+  overflow-y: hidden;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.admin-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  background-image: url("https://png.pngtree.com/png-clipart/20240917/original/pngtree-administrator-admin-avatar-png-image_16031562.png");
+  background-position: center;
+  background-size: contain;
+}
+
+.admin-nav-menu {
+  list-style: none;
+  padding: 15px 0;
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.admin-nav-item {
+  margin: 3px 0;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  gap: 12px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 0;
+}
+
+.admin-nav-link:hover, .admin-nav-link.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border-left: 4px solid var(--white);
+}
+
+.admin-sidebar-footer {
+  margin-top: auto;
+  padding: 15px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Main Content */
+.admin-main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 30px;
+  position: relative;
+  z-index: 1;
+  width: calc(100% - var(--sidebar-width));
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Header */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 10;
+}
+
+.admin-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  position: relative;
+}
+
+/* Search Box */
+.admin-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.admin-search-box svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  z-index: 1;
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+  transition: color 0.3s ease;
+}
+
+.admin-search-box input {
+  padding: 10px 15px 10px 45px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  width: 200px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  background-color: #f8f9fa;
+}
+
+.admin-search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  background-color: white;
+  width: 300px;
+}
+
+.admin-search-box input::placeholder {
+  color: #999;
+}
+
+.admin-search-box:hover input {
+  border-color: #bbb;
+}
+
+.admin-search-box input:focus + svg {
+  color: var(--primary);
+}
+
+.admin-search-box:hover {
+  transform: translateY(-1px);
+}
+
+/* Notification Bell */
+.admin-notification-bell {
+  position: relative;
+  cursor: pointer;
+  color: var(--dark);
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.admin-notification-bell:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.admin-notification-bell.active {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+}
+
+.admin-notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--danger);
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.admin-notification-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  width: 320px;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 1001;
+  margin-top: 10px;
+}
+
+/* Notification Header */
+.admin-notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-notification-header h3 {
+  margin: 0;
+  color: var(--dark);
+}
+
+/* Notification Items */
+.admin-notification-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+
+.admin-notification-item:last-child {
+  border-bottom: none;
+}
+
+.admin-notification-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--dark);
+}
+
+.admin-notification-message {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.admin-notification-time {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.admin-notification-item .admin-btn {
+  font-size: 12px;
+  padding: 5px 10px;
+  margin-top: 5px;
+}
+
+/* Stats Cards */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.admin-stat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.admin-stat-card-title {
+  font-size: 14px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-stat-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.admin-stat-card-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+/* Sections */
+.admin-section {
+  margin-bottom: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.admin-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 0;
+}
+
+/* Filter Buttons */
+.admin-filter-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-filter-btn {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-filter-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Projects Grid */
+.admin-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.admin-project-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.admin-project-card-header {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.admin-project-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 0;
+  flex: 1;
+}
+
+.admin-project-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: 10px;
+}
+
+.dashboard-status-pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+.dashboard-status-approved {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.dashboard-status-rejected {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.dashboard-status-active {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+}
+
+.admin-project-card-body {
+  padding: 20px;
+  flex: 1;
+}
+
+.admin-project-description {
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.admin-project-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.admin-project-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-meta-label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* Milestones */
+.admin-project-milestones {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.admin-milestone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.admin-milestone-count {
+  font-size: 12px;
+  color: #666;
+}
+
+.admin-milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-milestone-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background: var(--light);
+  border-radius: 6px;
+}
+
+.admin-milestone-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.admin-milestone-status {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.admin-more-milestones {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  padding: 5px;
+  font-style: italic;
+}
+
+.admin-project-card-footer {
+  padding: 15px 20px;
+  background: #f9f9f9;
+  display: flex;
+  justify-content: center;
+}
+
+/* Buttons */
+.admin-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.admin-btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.admin-btn-outline {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.admin-btn-outline:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.admin-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Loading */
+.admin-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.admin-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(99, 102, 241, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error Banner */
+.admin-error-banner {
+  background-color: #fee;
+  color: #c33;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-error-content {
+  display: flex;
+  align-items: center;
+}
+
+.admin-error-icon {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.admin-error-close {
+  background: none;
+  border: none;
+  color: #c33;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 10px;
+}
+
+/* No Projects State */
+.admin-no-projects {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.admin-no-projects-icon {
+  font-size: 48px;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+.admin-no-projects h3 {
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.admin-no-projects p {
+  margin-bottom: 20px;
+  color: #777;
+}
+
+/* Tab Content */
+.admin-tab-content {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Recent Activities */
+.admin-recent-activities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.admin-activity-section h3 {
+  margin-bottom: 15px;
+  color: var(--dark);
+  font-size: 18px;
+}
+
+.admin-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-activity-item {
+  padding: 12px;
+  background: var(--light);
+  border-radius: 8px;
+}
+
+.admin-activity-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--dark);
+}
+
+.admin-activity-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Users Table - FIXED */
+.admin-users-table {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.admin-users-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 800px;
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-users-table th {
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  font-size: 12px;
+  background-color: #f9fafb;
+}
+
+.admin-users-table tr:hover {
+  background-color: #f9fafb;
+}
+
+.admin-user-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.admin-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.admin-user-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-users-table td:nth-child(2) {
+  min-width: 200px;
+}
+
+.admin-users-table td:nth-child(3) {
+  min-width: 100px;
+}
+
+.admin-users-table td:nth-child(4),
+.admin-users-table td:nth-child(5),
+.admin-users-table td:nth-child(6) {
+  min-width: 80px;
+  text-align: center;
+}
+
+.admin-users-table td:nth-child(7) {
+  min-width: 100px;
+  text-align: center;
+}
+
+.admin-users-table td:nth-child(8) {
+  min-width: 150px;
+  text-align: center;
+}
+
+.admin-role-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.admin-role-user {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+}
+
+.admin-role-creator {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.admin-role-investor {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+}
+
+.admin-role-admin {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.admin-status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.admin-status-active {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.admin-status-inactive {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.admin-action-btn {
+  background: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #6b7280;
+}
+
+.admin-action-btn:hover {
+  background: #f3f4f6;
+  color: var(--primary);
+}
+
+.admin-action-delete:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+/* Transactions Table */
+.admin-transactions-table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.admin-transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.admin-transactions-table th,
+.admin-transactions-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-transactions-table th {
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.admin-transaction-id {
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.admin-transaction-type {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.admin-type-investment {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+}
+
+.admin-type-profit {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.admin-type-fee {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+.admin-type-withdrawal {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.admin-transactions-table td.positive {
+  color: var(--success);
+}
+
+.admin-transactions-table td.negative {
+  color: var(--danger);
+}
+
+/* Notifications */
+.admin-notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-notification-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid transparent;
+}
+
+.admin-notification-item.unread {
+  border-left-color: var(--primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.admin-notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.admin-notification-title {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.admin-notification-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.admin-notification-message {
+  color: #4a5568;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.admin-notification-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Empty State */
+.admin-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--light);
+  border-radius: 12px;
+}
+
+.admin-empty-state-icon {
+  font-size: 48px;
+  color: #cbd5e0;
+  margin-bottom: 16px;
+}
+
+.admin-empty-state h3 {
+  margin-bottom: 8px;
+  color: #4a5568;
+}
+
+.admin-empty-state p {
+  color: #718096;
+  margin-bottom: 20px;
+}
+
+/* Mobile Menu Button */
+.admin-mobile-menu-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .admin-users-table table {
+    min-width: 700px;
+  }
+}
+
+@media (max-width: 992px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .admin-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .admin-recent-activities {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-users-table table {
+    min-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .admin-main-content {
+    margin-left: 0;
+    padding: 20px;
+    width: 100%;
+  }
+  
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .admin-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .admin-search-box input {
+    width: 100%;
+  }
+  
+  .admin-notification-dropdown {
+    width: 280px;
+  }
+  
+  .admin-mobile-menu-btn {
+    display: flex;
+  }
+  
+  .admin-project-meta {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-users-table table {
+    min-width: 500px;
+  }
+  
+  .admin-users-table th,
+  .admin-users-table td {
+    padding: 8px 10px;
+  }
+  
+  .admin-user-name {
+    min-width: 150px;
+  }
+  
+  .admin-users-table td:nth-child(2) {
+    min-width: 150px;
+  }
+  
+  .admin-users-table td:nth-child(3),
+  .admin-users-table td:nth-child(4),
+  .admin-users-table td:nth-child(5),
+  .admin-users-table td:nth-child(6) {
+    min-width: 60px;
+  }
+  
+  .admin-users-table td:nth-child(7) {
+    min-width: 80px;
+  }
+  
+  .admin-users-table td:nth-child(8) {
+    min-width: 120px;
+  }
+  
+  .admin-action-btn {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .admin-transactions-table {
+    font-size: 14px;
+  }
+  
+  .admin-transactions-table th,
+  .admin-transactions-table td {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-header h1 {
+    font-size: 24px;
+  }
+  
+  .admin-filter-buttons {
+    flex-wrap: wrap;
+  }
+  
+  .admin-filter-btn {
+    margin-bottom: 5px;
+  }
+  
+  .admin-recent-activities {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-users-table table {
+    min-width: 400px;
+  }
+  
+  .admin-users-table th,
+  .admin-users-table td {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  
+  .admin-user-name {
+    min-width: 100px;
+  }
+  
+  .admin-users-table td:nth-child(2) {
+    min-width: 100px;
+  }
+  
+  .admin-users-table td:nth-child(3),
+  .admin-users-table td:nth-child(4),
+  .admin-users-table td:nth-child(5),
+  .admin-users-table td:nth-child(6) {
+    min-width: 50px;
+  }
+  
+  .admin-users-table td:nth-child(7) {
+    min-width: 70px;
+  }
+  
+  .admin-users-table td:nth-child(8) {
+    min-width: 100px;
+  }
+  
+  .admin-action-btn {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .admin-transactions-table {
+    font-size: 14px;
+  }
+  
+  .admin-transactions-table th,
+  .admin-transactions-table td {
+    padding: 8px 10px;
+  }
+}
+
+/* Approved Projects Table */
+.admin-approved-projects-table {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.admin-approved-projects-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 1000px;
+}
+
+.admin-approved-projects-table th,
+.admin-approved-projects-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-approved-projects-table th {
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  font-size: 12px;
+  background-color: #f9fafb;
+}
+
+.admin-approved-projects-table tr:hover {
+  background-color: #f9fafb;
+}
+
+.admin-approved-projects-table .admin-project-name {
+  min-width: 250px;
+}
+
+.admin-approved-projects-table .admin-project-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.admin-approved-projects-table .admin-project-description {
+  font-size: 12px;
+  color: #666;
+}
+
+.admin-approved-projects-table td:nth-child(2) {
+  min-width: 150px;
+}
+
+.admin-approved-projects-table td:nth-child(3) {
+  min-width: 100px;
+}
+
+.admin-approved-projects-table td:nth-child(4),
+.admin-approved-projects-table td:nth-child(5) {
+  min-width: 120px;
+}
+
+.admin-approved-projects-table td:nth-child(6) {
+  min-width: 200px;
+}
+
+.admin-approved-projects-table td:nth-child(7) {
+  min-width: 100px;
+}
+
+.admin-approved-projects-table td:nth-child(8) {
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Investors Info */
+.admin-investors-info {
+  position: relative;
+  display: inline-block;
+}
+
+.admin-investors-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 300px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 100;
+  display: none;
+  padding: 10px;
+}
+
+.admin-investors-info:hover .admin-investors-list {
+  display: block;
+}
+
+.admin-investor-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-investor-item:last-child {
+  border-bottom: none;
+}
+
+.admin-investor-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.admin-investor-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-investor-name {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-investor-email {
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-investment-amount {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.admin-more-investors {
+  text-align: center;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+}
+
+
+/* Add these styles to AdminDashboard.css */
+
+.admin-project-notes {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border-radius: 6px;
+}
+
+.admin-notes-content {
+  color: var(--danger);
+  font-style: italic;
+}
+
+.admin-review-actions {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.admin-notes-section {
+  margin-bottom: 15px;
+}
+
+.admin-notes-section label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.admin-notes-section textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.admin-action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.admin-btn-success {
+  background-color: var(--success);
+  color: white;
+}
+
+.admin-btn-success:hover {
+  background-color: #059669;
+}
+
+.admin-btn-danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+.admin-btn-danger:hover {
+  background-color: #dc2626;
+}
+
+.admin-activation-section {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: rgba(99, 102, 241, 0.1);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.admin-activation-section p {
+  margin-bottom: 15px;
+  color: var(--dark);
+}
+
+.admin-rejection-reason {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border-radius: 6px;
+}
+
+.admin-rejection-reason h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--danger);
+}
+
+.admin-rejection-reason p {
+  margin: 0;
+  color: var(--dark);
+  font-style: italic;
+}
+
+
+
+
+.admin-milestone-requests {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+/* Milestone Card */
+.admin-milestone-request-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-milestone-request-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Header */
+.admin-milestone-request-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.admin-milestone-request-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+/* Status Badge in Card */
+.admin-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dashboard-status-pending { background: #fef3c7; color: #b45309; }
+.dashboard-status-approved { background: #d1fae5; color: #059669; }
+.dashboard-status-rejected { background: #fee2e2; color: #b91c1c; }
+.dashboard-status-active { background: #dbeafe; color: #2563eb; }
+
+/* Card Body */
+.admin-milestone-request-body {
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.admin-milestone-request-body p {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.admin-milestone-request-amount {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #10b981;
+  margin-bottom: 15px;
+  padding: 12px;
+  background: #f0fdf4;
+  border-radius: 8px;
+  border-left: 4px solid #10b981;
+}
+
+/* Proof Documents Links */
+.admin-proof-links {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.admin-proof-links a {
+  color: #6366f1;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.admin-proof-links a:hover {
+  text-decoration: underline;
+}
+
+/* Warning Box (Goal Not Met) */
+.admin-milestone-warning {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  border: 1px solid #fecaca;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Card Footer */
+.admin-milestone-request-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+  margin-top: auto;
+}
+
+.admin-milestone-request-date {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.admin-milestone-request-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons in Card */
+.admin-btn-sm {
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.admin-btn-primary.admin-btn-sm {
+  background-color: #10b981;
+  color: white;
+}
+
+.admin-btn-primary.admin-btn-sm:hover:not(:disabled) {
+  background-color: #059669;
+}
+
+.admin-btn-outline.admin-btn-sm {
+  background-color: transparent;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+}
+
+.admin-btn-outline.admin-btn-sm:hover {
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+/* Disabled State Styling */
+.admin-btn:disabled {
+  background-color: #e5e7eb;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Empty State */
+.no-projects-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+}
+
+.no-projects-message p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

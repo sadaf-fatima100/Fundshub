@@ -1,0 +1,155 @@
+.users-management {
+    padding: 20px;
+  }
+  
+  .users-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .users-management-actions {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-box input {
+    padding: 8px 15px 8px 40px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    width: 250px;
+    font-size: 14px;
+  }
+  
+  .search-box svg {
+    position: absolute;
+    left: 15px;
+    color: #999;
+  }
+  
+  .filter-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .filter-dropdown select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+  }
+  
+  .users-table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .users-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .users-table th,
+  .users-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .users-table th {
+    background: #f9f9f9;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .role-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  .role-badge-admin {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+  }
+  
+  .role-badge-creator {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+  }
+  
+  .role-badge-investor {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+  }
+  
+  .role-badge-user {
+    background: rgba(107, 114, 128, 0.1);
+    color: #6b7280;
+  }
+  
+  .action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+  }
+  
+  .view-btn {
+    color: #6366f1;
+  }
+  
+  .view-btn:hover {
+    background: rgba(99, 102, 241, 0.1);
+  }
+  
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .pagination button {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .pagination button:hover:not(:disabled) {
+    background: #f3f4f6;
+  }
+  
+  .pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .loading, .error {
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+  }
+  
+  .error {
+    color: #e53e3e;
+  }

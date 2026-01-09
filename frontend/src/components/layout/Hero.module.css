@@ -1,0 +1,172 @@
+/* CSS Variables */
+:root {
+    --light-bg: #F3F3E0;
+    --nav-blue: #27548A;
+    --text-dark: #183B4E;
+    --accent-gold: #DDA853;
+    --mobile-bg: #E3E6F3;
+  }
+  
+  /* Hero Section */
+  .hero {
+    height: calc(100vh - 80px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    background-image: url('../../assets/images/herobackground.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    margin-top: 50px; /* Remove extra margin since navbar is fixed */
+    background-color: white;
+    
+  }
+  
+  /* Overlay for better text readability */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background-color: rgba(0, 0, 0, 0.3); Semi-transparent overlay */
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 1;
+  }
+  
+  .heroContent {
+    max-width: 800px;
+    width: 100%;
+    padding: 0 20px;
+    text-align: center;
+    animation: fadeInUp 1s ease-out;
+    z-index: 2;
+  }
+  
+  .heroContent h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: white;
+    margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  .heroContent span {
+    /* color: var(--accent-gold); */
+    color: #319fb8;
+  }
+  
+  .heroContent p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 400;
+    margin-bottom: 30px;
+    color: white;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+  
+  .heroButtons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #183B4E;
+  }
+  
+  .btnGhost {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    /* color: white; */
+    color: #183B4E;
+    border: 2px solid white;
+    background-color: transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .btnGhost:hover {
+    /* background-color: var(--accent-gold); */
+    background-color:#319fb8;;
+    color: white;
+    /* border-color: var(--accent-gold); */
+    border-color:#319fb8;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 992px) {
+    .hero {
+      background-position: center;
+    }
+    
+    .heroContent {
+      padding: 0 30px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .hero {
+      height: calc(100vh - 70px); /* Adjust for smaller navbar */
+    }
+    
+    .heroContent h1 {
+      font-size: 2rem;
+    }
+    
+    .heroContent p {
+      font-size: 1rem;
+      margin-bottom: 25px;
+    }
+    
+    .heroButtons {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .btnGhost {
+      width: 100%;
+      max-width: 250px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .heroContent h1 {
+      font-size: 1.8rem;
+    }
+    
+    .heroContent p {
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    
+    .btnGhost {
+      padding: 10px 25px;
+      font-size: 0.9rem;
+    }
+  }
